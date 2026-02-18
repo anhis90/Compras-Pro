@@ -1,0 +1,12 @@
+{
+    "name": "compras-pro",
+    "version": "1.0.0",
+    "description": "PWA for recurring purchase reminders",
+    "main": "server.py",
+    "scripts": {
+        "build": "node build.js",
+        "start": "python server.py"
+    },
+    "author": "",
+    "license": "ISC"
+}
