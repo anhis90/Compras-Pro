@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Recordatorio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="form-page">
+    <div class="container">
+        <header>
+            <h1 id="form-title">Crear Recordatorio</h1>
+        </header>
+
+        <main class="card">
+            <form id="reminder-form">
+                <input type="hidden" id="reminder-id">
+                <div class="form-group">
+                    <label for="nombre">Nombre / Producto</label>
+                    <input type="text" id="nombre" required placeholder="Ej: Garrafa 10kg">
+                </div>
+                <div class="form-group">
+                    <label for="fecha_compra">Fecha de última compra</label>
+                    <input type="date" id="fecha_compra" required>
+                </div>
+                <div class="form-group">
+                    <label for="duracion_dias">Duración estimada (días)</label>
+                    <input type="number" id="duracion_dias" min="1" required placeholder="Ej: 30">
+                </div>
+                <div class="form-group">
+                    <label for="aviso_antes_dias">Avisar antes de (días)</label>
+                    <input type="number" id="aviso_antes_dias" min="0" required placeholder="Ej: 3">
+                </div>
+                <div class="btn-group" style="display: flex; gap: 10px;">
+                    <a href="dashboard.html" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary" id="save-btn">Guardar</button>
+                </div>
+            </form>
+            <div id="form-feedback" class="feedback"></div>
+        </main>
+    </div>
+
+    <script type="module" src="form-init.js"></script>
+</body>
+
+</html>

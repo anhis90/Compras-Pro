@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Recordatorios - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <header class="top-bar">
+            <h1>Mis Recordatorios</h1>
+            <div class="user-info">
+                <span id="user-email">Cargando...</span>
+                <button id="logout-btn" class="btn btn-secondary btn-sm">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <section id="notification-prompt" class="notification-banner hidden">
+            <span>¿Quieres recibir avisos en tu escritorio?</span>
+            <button id="enable-notifications" class="btn btn-primary btn-sm">Activar Notificaciones</button>
+        </section>
+
+        <main id="reminders-container">
+            <div id="loading-state" class="text-center">Cargando tus recordatorios...</div>
+            <div id="empty-state" class="hidden text-center card">
+                <p>No tienes recordatorios aún.</p>
+                <p>¡Crea el primero usando el botón +!</p>
+            </div>
+            <div id="reminders-list" class="reminder-list"></div>
+        </main>
+
+        <a href="reminder-form.html" class="fab">+</a>
+    </div>
+
+    <script type="module" src="dashboard-init.js"></script>
+</body>
+
+</html>
