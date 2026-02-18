@@ -76,7 +76,16 @@ if (loginForm) {
     };
 }
 
-// Auth Guard & Logout Helper for other pages
+// Check for active session on load
+async function init() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user && window.location.pathname.endsWith('index.html') || window.location.pathname === '/') {
+        window.location.href = 'dashboard.html';
+    }
+}
+
+init();
+
 export const checkUser = async () => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
@@ -84,6 +93,7 @@ export const checkUser = async () => {
     }
     return user;
 };
+
 
 export const logout = async () => {
     await supabase.auth.signOut();
